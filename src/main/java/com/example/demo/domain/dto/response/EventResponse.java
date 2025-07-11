@@ -1,11 +1,12 @@
 package com.example.demo.domain.dto.response;
 
-import com.example.demo.domain.entity.Event;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import org.springframework.hateoas.RepresentationModel;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -14,8 +15,8 @@ import java.util.UUID;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class EventResponse {
-
+@EqualsAndHashCode(callSuper = false)
+public class EventResponse extends RepresentationModel<EventResponse> {
     private UUID id;
     private String title;
     private String description;
@@ -28,7 +29,7 @@ public class EventResponse {
     private LocalDateTime endTime;
 
     private String location;
-    private Event.Visibility visibility;
+    private String visibility;
 
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     private LocalDateTime createdAt;
